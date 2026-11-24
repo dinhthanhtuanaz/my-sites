@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f5fbf">
+  <title>Lịch sử chứng khoán Việt Nam</title>
+  <link rel="stylesheet" href="style.css?v=18">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#top" data-nav="top">📈 <span>Lịch sử chứng khoán VN</span></a>
+      <nav class="topnav" aria-label="Điều hướng chính">
+        <a href="#top" data-nav="top">Timeline</a>
+        <a href="#tabs" data-nav="periods">Giai đoạn</a>
+        <a href="#tong-hop" data-nav="summary">Tổng hợp</a>
+      </nav>
+      <div class="tools">
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Chuyển nền sáng/tối" title="Chuyển nền sáng/tối">🌙</button>
+        <button id="printBtn" class="icon-btn" type="button" aria-label="In hoặc lưu PDF" title="In / lưu PDF">🖨️</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Tự xem lại để học · Cập nhật đến <b id="asOf"></b></p>
+      <h1>Lịch sử chứng khoán Việt Nam</h1>
+      <p class="sub">2000 → nay, chia theo chu kỳ. Trọng tâm: nhóm <b>Ngân hàng</b> và <b>Chứng khoán</b>.</p>
+      <div class="hero-stats" id="heroStats"></div>
+      <div id="draftBanner" class="banner" hidden></div>
+    </section>
+
+    <section aria-labelledby="tlTitle">
+      <h2 id="tlTitle" class="sec">Timeline các giai đoạn</h2>
+      <p class="hint">Bấm vào một mốc để xem chi tiết.</p>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <div id="tabs" class="tabs-wrap">
+      <div id="tabBar" class="tab-bar" role="tablist" aria-label="Giai đoạn"></div>
+    </div>
+    <section id="panel" class="panel" role="tabpanel" aria-live="polite"></section>
+
+    <p class="note">Nội dung chỉ để học và tham khảo cá nhân, không phải khuyến nghị đầu tư.</p>
+  </main>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <button id="toTop" class="to-top" type="button" aria-label="Về đầu trang" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="data.js?v=18"></script>
+  <script src="app.js?v=18"></script>
+</body>
+</html>
