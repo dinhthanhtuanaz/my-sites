@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2327">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Data Bank">
+  <title>Data Bank Chung · Ngân hàng & Chứng khoán</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c4d'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='24' fill='white' text-anchor='middle'%3EDBC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="burger" id="btn-burger" aria-label="Mở menu">☰</button>
+    <div class="brand">
+      <span class="brand-mark">DBC</span>
+      <div>
+        <h1>Data Bank Chung</h1>
+        <p class="sub">Ngân hàng · Chứng khoán</p>
+      </div>
+    </div>
+    <nav class="modes" id="modes" role="tablist">
+      <button class="mode" data-mode="value">Định giá</button>
+      <button class="mode" data-mode="single">Từng mã</button>
+      <button class="mode" data-mode="compare">So sánh 2 mã</button>
+      <button class="mode" data-mode="multi">So sánh nhiều mã</button>
+      <button class="mode" data-mode="intro">Giới thiệu</button>
+    </nav>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <section class="controls" id="controls">
+    <div class="ctl" id="ctl-single">
+      <label>Mã <select id="sel-symbol"></select></label>
+    </div>
+    <div class="ctl" id="ctl-compare">
+      <label><span class="dot a"></span><select id="sel-a"></select></label>
+      <button class="btn-icon" id="btn-swap" title="Đổi chỗ">⇄</button>
+      <label><span class="dot b"></span><select id="sel-b"></select></label>
+    </div>
+    <div class="ctl" id="ctl-multi">
+      <div class="seg" id="seg-group"></div>
+      <button class="btn-ghost" id="btn-pick">Chọn mã (<span id="pick-count">0</span>)</button>
+    </div>
+    <div class="ctl" id="ctl-period">
+      <div class="seg" id="seg-cycle">
+        <button data-v="quy">Quý</button>
+        <button data-v="nam">Năm</button>
+      </div>
+      <div class="seg" id="seg-count">
+        <button data-v="5">5 kỳ</button>
+        <button data-v="10">10 kỳ</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="chk-table"> Bảng số</label>
+    </div>
+    <div class="picker hidden" id="picker"></div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav class="drawer-modes" id="drawer-modes"></nav>
+      <nav class="side-nav" id="side-nav"></nav>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+    <main id="app"></main>
+  </div>
+
+  <nav class="tabbar" aria-label="Màn hình">
+    <button data-mode="value"><span>🎯</span>Định giá</button>
+    <button data-mode="single"><span>🔎</span>Từng mã</button>
+    <button data-mode="compare"><span>⚖️</span>2 mã</button>
+    <button data-mode="multi"><span>📊</span>Nhiều mã</button>
+    <button data-mode="intro"><span>ℹ️</span>Dữ liệu</button>
+  </nav>
+
+  <footer class="foot">
+    Dữ liệu: DNSE Senses, P/B lịch sử: VNDirect. Chỉ dùng tham khảo cá nhân, không phải khuyến nghị đầu tư.
+  </footer>
+
+  <script src="assets/vendor/chart.umd.min.js"></script>
+  <script src="data/data.js"></script>
+  <script src="data/pb.js"></script>
+  <script src="assets/app.js"></script>
+  <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+</body>
+</html>
